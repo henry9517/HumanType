@@ -368,6 +368,7 @@ class HumanTypingEngine:
 # ──────────────────────────────────────────────────────────────────────────────
 
 IS_MAC = sys.platform == "darwin"
+IS_WIN = sys.platform == "win32"
 
 
 def _ax_is_trusted() -> bool:
@@ -394,11 +395,20 @@ def _open_accessibility_prefs() -> None:
         pass
 
 def _sf(size: int, weight: str = "normal") -> tuple:
-    fam = ("SF Pro Display" if size >= 18 else "SF Pro Text") if IS_MAC else "Helvetica"
+    if IS_MAC:
+        fam = "SF Pro Display" if size >= 18 else "SF Pro Text"
+    elif IS_WIN:
+        fam = "Segoe UI"
+    else:
+        fam = "Helvetica"
     return (fam, size, weight)
 
 def _sfmono(size: int) -> tuple:
-    return ("SF Mono", size) if IS_MAC else ("Courier New", size)
+    if IS_MAC:
+        return ("SF Mono", size)
+    elif IS_WIN:
+        return ("Consolas", size)
+    return ("Courier New", size)
 
 # ── Apple Liquid Glass palette ────────────────────────────────────────────────
 _BG     = "#E8EEFF"   # window — soft lavender tint

@@ -12,24 +12,34 @@ A macOS app that mimics realistic human typing. Paste in any text and HumanType 
 
 ## Requirements
 
-- macOS (Apple Silicon or Intel)
-- Python 3.10+ with Tk 9.0 (Homebrew `python-tk@3.12` recommended)
+- Python 3.10+
+- Tkinter (usually bundled with Python; on macOS use Homebrew `python-tk@3.12` for Tk 9.0)
 - [pynput](https://pypi.org/project/pynput/) (`pip install pynput`)
 
 ## Running from source
 
+**macOS / Linux**
 ```bash
 pip install pynput
 python3 humantype.py
 ```
-
-Or use the launcher script which installs pynput automatically:
-
+Or use the launcher (auto-installs pynput):
 ```bash
 ./launch.sh
 ```
 
-## Building a standalone .app
+**Windows**
+```bat
+pip install pynput
+python humantype.py
+```
+Or double-click `launch.bat`.
+
+## Building a standalone executable
+
+### macOS (.app)
+
+> Requires Homebrew Python with Tk 9.0: `brew install python-tk@3.12`
 
 ```bash
 pip install pyinstaller
@@ -43,4 +53,18 @@ python3 -m PyInstaller \
 
 The `.app` will appear in `dist/`.
 
-> **Note:** macOS Accessibility permission must be granted to HumanType for keystroke injection to work. The app will detect if permission is missing and guide you to System Settings → Privacy & Security → Accessibility. After every rebuild you must re-add the new `.app` to the list.
+> **Accessibility permission:** macOS requires HumanType to have Accessibility access to inject keystrokes. The app detects this automatically and guides you to System Settings → Privacy & Security → Accessibility. After every rebuild you must re-add the new `.app` to the list.
+
+### Windows (.exe)
+
+```bat
+pip install pyinstaller
+python -m PyInstaller ^
+  --windowed ^
+  --name HumanType ^
+  --hidden-import pynput.keyboard._win32 ^
+  --hidden-import pynput.mouse._win32 ^
+  humantype.py
+```
+
+The `.exe` will appear in `dist\HumanType\`. No special permissions are required on Windows.
